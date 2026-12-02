@@ -5,7 +5,7 @@ title: 活動
 ---
 {% from "macros.njk" import photo, pageHead %}
 {% set R = page.url %}
-{{ pageHead("ACTIVITIES", activities.length + "つの活動", home.activitiesLead) }}
+{{ pageHead("ACTIVITIES", "主な活動", home.activitiesLead) }}
 <section class="blk">
   <div class="wrap">
     {% for a in activities %}

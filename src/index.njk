@@ -20,7 +20,7 @@ permalink: index.html
 
 {% if home.stats.length %}
 <div class="stats">
-  <div class="wrap g">
+  <div class="wrap g" style="grid-template-columns:repeat({{ home.stats.length }},1fr)">
     {% for s in home.stats %}<div class="stat"><b>{{ s.number }}{% if s.unit %}<small>{{ s.unit }}</small>{% endif %}</b><span>{{ s.label }}</span></div>{% endfor %}
   </div>
 </div>
@@ -47,7 +47,7 @@ permalink: index.html
   <div class="wrap">
     <div class="sh">
       <div class="en">ACTIVITIES</div>
-      <h2>{{ activities.length }}つの活動</h2>
+      <h2>主な活動</h2>
       <p>{{ home.activitiesLead }}</p>
     </div>
     <div class="acts">
@@ -78,7 +78,7 @@ permalink: index.html
         <div class="en" style="font-size:13px;font-weight:800;letter-spacing:.2em;color:#ffd1d7">JOIN US</div>
         <h2>{{ join.title }}</h2>
         <p>{{ join.lead }}</p>
-        <ul>{% for s in join.steps %}<li>{{ s.title }}：{{ s.text }}</li>{% endfor %}</ul>
+        {% if join.steps.length %}<ul>{% for s in join.steps %}<li>{{ s.title }}：{{ s.text }}</li>{% endfor %}</ul>{% endif %}
       </div>
       <div class="side">
         <a class="btn white" href="{{ site.joinFormUrl or 'join.html' }}"{% if site.joinFormUrl %} target="_blank" rel="noopener"{% endif %}>{{ site.joinButtonLabel }}</a>

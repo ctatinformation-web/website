@@ -100,7 +100,7 @@ content:
       - { name: title, label: 見出し, type: string }
       - { name: lead, label: 説明文, type: text }
       - name: steps
-        label: 入会後の流れ
+        label: 入会後の流れ（空なら出ません）
         type: object
         list: true
         fields:

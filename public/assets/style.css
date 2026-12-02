@@ -59,7 +59,7 @@ nav.gnav a:hover{color:var(--red);opacity:1}
 .stat b{display:block;font-family:Inter,sans-serif;font-size:40px;font-weight:800;color:var(--red);line-height:1.1}
 .stat b small{font-size:16px;margin-left:4px;color:var(--ink)}
 .stat span{font-size:13px;color:var(--sub)}
-@media(max-width:700px){.stats .g{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line);padding:22px}}
+@media(max-width:700px){.stats .g{grid-template-columns:1fr!important}.stat{border-right:0;border-bottom:1px solid var(--line);padding:22px}}
 
 /* セクション共通 */
 section.blk{padding:96px 0}

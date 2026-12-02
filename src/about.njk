@@ -19,7 +19,7 @@ title: C-TATについて
 </section>
 <section class="blk soft">
   <div class="wrap">
-    <div class="sh"><div class="en">ACTIVITIES</div><h2>{{ activities.length }}つの活動</h2><p>{{ home.activitiesLead }}</p></div>
+    <div class="sh"><div class="en">ACTIVITIES</div><h2>主な活動</h2><p>{{ home.activitiesLead }}</p></div>
     <div class="acts">
       {% for a in activities %}
       <article class="act" style="--c:{{ a.color }}"><div class="top"></div><div class="bd"><div class="tag en">{{ a.en }}</div><h3>{{ a.name }}</h3><p>{{ a.summary }}</p><a class="more" href="activities.html#{{ a.id }}">詳しく見る →</a></div></article>
