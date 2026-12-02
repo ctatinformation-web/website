@@ -3,26 +3,28 @@ layout: base.njk
 permalink: about.html
 title: C-TATについて
 ---
-{% from "macros.njk" import photo, pageHead %}
+{% from "macros.njk" import slot, pageHead %}
 {% set R = page.url %}
-{{ pageHead("ABOUT", "C-TATについて", site.nameEn) }}
-<section class="blk">
-  <div class="wrap about">
+{{ pageHead(site.nameEn, "C-TATについて", "", R, home.hero.image) }}
+<section class="sec">
+  <div class="wrap statement">
     <div>
-      <div class="sh"><h2>{{ home.aboutTitle }}</h2><p>{{ home.aboutText }}</p></div>
-      <ul class="goals">
-        {% for g in home.goals %}<li><b class="en">{{ loop.index | pad2 }}</b><span>{{ g }}</span></li>{% endfor %}
-      </ul>
+      <h2>{{ home.aboutTitle }}</h2>
+      <p>{{ home.aboutText }}</p>
+      <ul class="goals">{% for g in home.goals %}<li>{{ g }}</li>{% endfor %}</ul>
     </div>
-    {{ photo(home.aboutImage, "C-TATの活動の様子", "写真（メンバー・講習の様子）", R) }}
+    <div class="stack">
+      {{ slot(home.aboutImage, "写真②", R, "a") }}
+      {{ slot(home.aboutImage2, "写真③", R, "b") }}
+    </div>
   </div>
 </section>
-<section class="blk soft">
+<section class="sec paper">
   <div class="wrap">
-    <div class="sh"><div class="en">ACTIVITIES</div><h2>主な活動</h2><p>{{ home.activitiesLead }}</p></div>
+    <div class="sec-head"><div><h2>主な活動</h2><p>{{ home.activitiesLead }}</p></div></div>
     <div class="acts">
       {% for a in activities %}
-      <article class="act" style="--c:{{ a.color }}"><div class="top"></div><div class="bd"><div class="tag en">{{ a.en }}</div><h3>{{ a.name }}</h3><p>{{ a.summary }}</p><a class="more" href="activities.html#{{ a.id }}">詳しく見る →</a></div></article>
+      <a class="act" href="activities.html#{{ a.id }}" style="--c:{{ a.color }}">{{ slot(a.image, "写真" + ["④","⑤","⑥","⑦","⑧","⑨"][loop.index0], R, "", a.name) }}<div class="bd"><div class="en">{{ a.en }}</div><h3>{{ a.name }}</h3><p>{{ a.summary }}</p><span class="go">くわしく見る</span></div></a>
       {% endfor %}
     </div>
   </div>

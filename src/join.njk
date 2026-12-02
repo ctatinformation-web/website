@@ -4,31 +4,29 @@ permalink: join.html
 title: 入会案内・お問い合わせ
 ---
 {% from "macros.njk" import pageHead %}
-{{ pageHead("JOIN US", "入会案内") }}
-<section class="blk">
+{% set R = page.url %}
+{{ pageHead("JOIN US", "入会案内", "", R, join.image) }}
+<section class="sec">
   <div class="wrap">
-    <div class="sh"><h2>{{ join.title }}</h2></div>
-    <p>{{ join.lead }}</p>
-    {% if join.steps.length %}<div class="steps2">
-      {% for s in join.steps %}<div class="step2"><b>{{ s.title }}</b><p>{{ s.text }}</p></div>{% endfor %}
-    </div>{% endif %}
-    {% if site.joinFormUrl %}<p style="margin-top:32px"><a class="btn red" href="{{ site.joinFormUrl }}" target="_blank" rel="noopener">{{ site.joinButtonLabel }}</a></p>{% endif %}
+    <div class="sec-head"><div><h2>{{ join.title }}</h2><p>{{ join.lead }}</p></div></div>
+    {% if join.steps.length %}<ul class="goals">{% for s in join.steps %}<li>{{ s.title }}：{{ s.text }}</li>{% endfor %}</ul>{% endif %}
+    {% if site.joinFormUrl %}<a class="btn red" href="{{ site.joinFormUrl }}" target="_blank" rel="noopener">{{ site.joinButtonLabel }}</a>{% endif %}
   </div>
 </section>
 {% if join.faq.length %}
-<section class="blk soft">
+<section class="sec paper">
   <div class="wrap faq">
-    <div class="sh"><div class="en">FAQ</div><h2>よくある質問</h2></div>
+    <div class="sec-head"><div><h2>よくある質問</h2></div></div>
     {% for f in join.faq %}<details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}
   </div>
 </section>
 {% endif %}
-<section class="blk" id="contact" style="scroll-margin-top:70px">
+<section class="sec" id="contact" style="scroll-margin-top:72px">
   <div class="wrap">
-    <div class="sh"><div class="en">CONTACT</div><h2>お問い合わせ</h2></div>
-    <div class="contact-box">
+    <div class="sec-head"><div><h2>お問い合わせ</h2></div></div>
+    <div class="contact">
       <div><p>{{ join.contactText }}</p><a class="mail" href="mailto:{{ site.email }}">{{ site.email }}</a></div>
-      {% if site.instagram %}<a class="btn ghost" style="color:var(--ink)" href="{{ site.instagram }}" target="_blank" rel="noopener">InstagramのDMでも受け付けています</a>{% endif %}
+      {% if site.instagram %}<a class="btn line" href="{{ site.instagram }}" target="_blank" rel="noopener">InstagramのDMで相談する</a>{% endif %}
     </div>
   </div>
 </section>

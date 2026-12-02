@@ -3,10 +3,10 @@ layout: base.njk
 permalink: reports/index.html
 title: 活動報告
 ---
-{% from "macros.njk" import postCard, pageHead %}
+{% from "macros.njk" import reportRow, pageHead %}
 {% set R = page.url %}
-{{ pageHead("REPORTS", "活動報告") }}
-<section class="blk">
+{{ pageHead("REPORTS", "活動報告", "", R) }}
+<section class="sec">
   <div class="wrap">
     {% set cats = [] %}
     {% for p in reports %}{% if p.category and not (p.category in cats) %}{% set cats = (cats.push(p.category), cats) %}{% endif %}{% endfor %}
@@ -16,8 +16,7 @@ title: 活動報告
       {% for c in cats %}<button type="button" data-cat="{{ c }}" aria-pressed="false">{{ c }}</button>{% endfor %}
     </div>
     {% endif %}
-    <div class="news">
-      {% for p in reports %}{{ postCard(p, R) }}{% else %}<p class="empty">まだ記事がありません。</p>{% endfor %}
-    </div>
+    {% if reports.length %}<ul class="reports">{% for p in reports %}{{ reportRow(p, R) }}{% endfor %}</ul>
+    {% else %}<p class="empty-msg">まだ記事がありません。管理画面の「活動報告（記事）」から追加できます。</p>{% endif %}
   </div>
 </section>

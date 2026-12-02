@@ -1,13 +1,14 @@
-{% macro photo(src, alt, label, R) -%}
-{%- if src -%}<div class="photo has"><img src="{{ src | rel(R) }}" alt="{{ alt }}" loading="lazy"></div>
-{%- else -%}<div class="photo">{{ label or "写真" }}</div>{%- endif -%}
+{# 写真の枠。写真がなければ番号つきの仮の枠を出す #}
+{% macro slot(src, label, R, cls="", alt="") -%}
+{%- if src -%}<div class="slot {{ cls }}"><img src="{{ src | rel(R) }}" alt="{{ alt }}" loading="lazy" decoding="async"></div>
+{%- else -%}<div class="slot empty {{ cls }}" data-label="{{ label }}" aria-hidden="true"></div>{%- endif -%}
 {%- endmacro %}
-{% macro postCard(p, R) -%}
-<a class="post" href="{{ ('reports/' + p.slug + '.html') | rel(R) }}" data-cat="{{ p.category }}">{{ photo(p.image, p.title, "写真", R) }}<div class="bd"><time class="en" datetime="{{ p.iso }}">{{ p.ymd }}</time>{% if p.category %}<span class="cat">{{ p.category }}</span>{% endif %}<h3>{{ p.title }}</h3></div></a>
+{% macro monitor() -%}
+<svg class="monitor" viewBox="0 0 1600 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 H260 l14 -6 12 6 h26 l10 -38 14 66 12 -44 9 16 h34 l18 -9 16 9 H760 l14 -6 12 6 h26 l10 -38 14 66 12 -44 9 16 h34 l18 -9 16 9 H1260 l14 -6 12 6 h26 l10 -38 14 66 12 -44 9 16 h34 l18 -9 16 9 H1600"/></svg>
 {%- endmacro %}
-{% macro ecg(cls) -%}
-<svg class="ecg {{ cls }}" viewBox="0 0 1400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 H520 l18 -6 14 6 h30 l12 -30 16 54 12 -38 10 14 h40 l20 -8 18 8 H1400"/></svg>
+{% macro reportRow(p, R) -%}
+<li data-cat="{{ p.category }}"><a href="{{ ('reports/' + p.slug + '.html') | rel(R) }}"><time class="num" datetime="{{ p.iso }}">{{ p.ymd }}</time><span class="cat">{{ p.category }}</span><h3>{{ p.title }}</h3>{{ slot(p.image, "", R, "th") }}</a></li>
 {%- endmacro %}
-{% macro pageHead(en, title, lead) -%}
-<section class="ph-head">{{ ecg() }}<div class="wrap" style="position:relative"><div class="en">{{ en }}</div><h1>{{ title }}</h1>{% if lead %}<p>{{ lead }}</p>{% endif %}</div></section>
+{% macro pageHead(en, title, lead, R, image="") -%}
+<section class="ph-head{% if image %} has-photo{% endif %}">{% if image %}{{ slot(image, "", R) }}{% endif %}{{ monitor() }}<div class="wrap"><div class="en">{{ en }}</div><h1>{{ title }}</h1>{% if lead %}<p>{{ lead }}</p>{% endif %}</div></section>
 {%- endmacro %}

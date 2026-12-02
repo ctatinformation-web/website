@@ -8,17 +8,19 @@ permalink: "reports/{{ p.slug }}.html"
 eleventyComputed:
   title: "{{ p.title }}"
 ---
-{% from "macros.njk" import photo, ecg %}
+{% from "macros.njk" import slot, monitor %}
 {% set R = page.url %}
-<section class="ph-head article-head">{{ ecg() }}<div class="wrap" style="position:relative">
+<section class="ph-head article-head">{{ monitor() }}<div class="wrap">
   <div class="crumb"><a href="./">活動報告</a> ›</div>
   <time datetime="{{ p.iso }}">{{ p.ymd }}</time>{% if p.category %}<span class="cat">{{ p.category }}</span>{% endif %}
-  <h1>{{ p.title }}</h1>
+  <h1 style="font-size:clamp(26px,3.6vw,42px);margin-top:10px">{{ p.title }}</h1>
 </div></section>
-<section class="blk">
-  <div class="wrap article">
-    {% if p.image %}{{ photo(p.image, p.title, "", R) }}{% endif %}
+<section class="sec">
+  <div class="article">
+    <div class="wrap" style="width:auto;padding:0 20px">
+    {% if p.image %}{{ slot(p.image, "", R, "", p.title) }}{% endif %}
     <div class="prose">{{ p.body | md | safe }}</div>
-    <a class="back" href="./">← 活動報告の一覧へ</a>
+    <a class="back" href="./">活動報告の一覧へ戻る</a>
+    </div>
   </div>
 </section>

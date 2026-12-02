@@ -2,88 +2,92 @@
 layout: base.njk
 permalink: index.html
 ---
-{% from "macros.njk" import photo, postCard, ecg %}
+{% from "macros.njk" import slot, monitor, reportRow %}
 {% set R = page.url %}
 <section class="hero">
-  <div class="ph">{% if home.hero.image %}<img src="{{ home.hero.image | rel(R) }}" alt="">{% else %}<span>ここに活動写真</span>{% endif %}</div>
-  {{ ecg() }}
+  {{ slot(home.hero.image, "写真①　横長（講習・訓練の様子）", R) }}
+  {{ monitor() }}
   <div class="wrap in">
-    <div class="kicker en"><i></i>{{ home.hero.kicker }}</div>
-    <h1>{{ home.hero.titleBefore }}{% if home.hero.titleEm %}<br><em>{{ home.hero.titleEm }}</em>{% endif %}{{ home.hero.titleAfter }}</h1>
-    <p class="lead">{{ home.hero.lead }}</p>
+    <div class="en">{{ home.hero.kicker }}</div>
+    <h1>{{ home.hero.titleBefore }}{% if home.hero.titleEm %}<br>{{ home.hero.titleEm }}{% endif %}{{ home.hero.titleAfter }}</h1>
+    <p>{{ home.hero.lead }}</p>
     <div class="cta">
       <a class="btn red" href="join.html">入会・見学について</a>
-      <a class="btn ghost" href="activities.html">活動を見る</a>
+      <a class="btn line" href="activities.html">活動を見る</a>
     </div>
   </div>
+  <div class="scroll" aria-hidden="true">SCROLL</div>
 </section>
 
 {% if home.stats.length %}
-<div class="stats">
+<div class="figures">
   <div class="wrap g" style="grid-template-columns:repeat({{ home.stats.length }},1fr)">
-    {% for s in home.stats %}<div class="stat"><b>{{ s.number }}{% if s.unit %}<small>{{ s.unit }}</small>{% endif %}</b><span>{{ s.label }}</span></div>{% endfor %}
+    {% for s in home.stats %}<div class="fig"><b>{{ s.number }}{% if s.unit %}<small>{{ s.unit }}</small>{% endif %}</b><span>{{ s.label }}</span></div>{% endfor %}
   </div>
 </div>
 {% endif %}
 
-<section class="blk" id="about">
-  <div class="wrap about">
+<section class="sec">
+  <div class="wrap statement">
     <div>
-      <div class="sh">
-        <div class="en">ABOUT</div>
-        <h2>{{ home.aboutTitle }}</h2>
-        <p>{{ home.aboutText }}</p>
-      </div>
-      <ul class="goals">
-        {% for g in home.goals %}<li><b class="en">{{ loop.index | pad2 }}</b><span>{{ g }}</span></li>{% endfor %}
-      </ul>
-      <p style="margin-top:22px"><a class="btn ghost" style="color:var(--red-d)" href="about.html">C-TATについてくわしく</a></p>
+      <h2>{{ home.aboutTitle }}</h2>
+      <p>{{ home.aboutText }}</p>
+      <ul class="goals">{% for g in home.goals %}<li>{{ g }}</li>{% endfor %}</ul>
+      <a class="btn red" href="about.html">C-TATについてくわしく</a>
     </div>
-    {{ photo(home.aboutImage, "C-TATの活動の様子", "写真（メンバー・講習の様子）", R) }}
+    <div class="stack">
+      {{ slot(home.aboutImage, "写真②　横長", R, "a", "C-TATの活動の様子") }}
+      {{ slot(home.aboutImage2, "写真③", R, "b", "C-TATの活動の様子") }}
+    </div>
   </div>
 </section>
 
-<section class="blk soft" id="activities">
+<section class="sec paper">
   <div class="wrap">
-    <div class="sh">
-      <div class="en">ACTIVITIES</div>
-      <h2>主な活動</h2>
-      <p>{{ home.activitiesLead }}</p>
+    <div class="sec-head">
+      <div><h2>主な活動</h2><p>{{ home.activitiesLead }}</p></div>
+      <a class="link" href="activities.html">活動をくわしく見る</a>
     </div>
     <div class="acts">
       {% for a in activities %}
-      <article class="act" style="--c:{{ a.color }}"><div class="top"></div>{{ photo(a.image, a.name, "写真", R) }}<div class="bd"><div class="tag en">{{ a.en }}</div><h3>{{ a.name }}</h3><p>{{ a.summary }}</p><a class="more" href="activities.html#{{ a.id }}">詳しく見る →</a></div></article>
+      <a class="act" href="activities.html#{{ a.id }}" style="--c:{{ a.color }}">
+        {{ slot(a.image, "写真" + ["④","⑤","⑥","⑦","⑧","⑨"][loop.index0] + "　" + a.name, R, "", a.name) }}
+        <div class="bd"><div class="en">{{ a.en }}</div><h3>{{ a.name }}</h3><p>{{ a.summary }}</p><span class="go">くわしく見る</span></div>
+      </a>
       {% endfor %}
     </div>
   </div>
 </section>
 
-<section class="blk" id="news">
+<section class="sec">
   <div class="wrap">
-    <div class="sh">
-      <div class="en">REPORTS</div>
-      <h2>活動報告</h2>
+    <div class="sec-head"><div><h2>活動の様子</h2></div>{% if site.instagram %}<a class="link" href="{{ site.instagram }}" target="_blank" rel="noopener">Instagramでもっと見る</a>{% endif %}</div>
+    <div class="gallery">
+      {% set marks = ["⑧","⑨","⑩","⑪","⑫"] %}
+      {% for g in home.gallery %}<figure class="g{{ loop.index }}">{{ slot(g.image, "写真" + marks[loop.index0], R, "", g.caption) }}</figure>{% endfor %}
     </div>
-    <div class="news">
-      {% for p in reports | batch(3) | first %}{{ postCard(p, R) }}{% endfor %}
-    </div>
-    <div class="more-row"><a class="btn ghost" href="reports/">活動報告をすべて見る</a></div>
   </div>
 </section>
 
-<section id="join" style="padding-bottom:96px">
+<section class="sec paper">
   <div class="wrap">
-    <div class="join">
-      <div>
-        <div class="en" style="font-size:13px;font-weight:800;letter-spacing:.2em;color:#ffd1d7">JOIN US</div>
-        <h2>{{ join.title }}</h2>
-        <p>{{ join.lead }}</p>
-        {% if join.steps.length %}<ul>{% for s in join.steps %}<li>{{ s.title }}：{{ s.text }}</li>{% endfor %}</ul>{% endif %}
-      </div>
-      <div class="side">
-        <a class="btn white" href="{{ site.joinFormUrl or 'join.html' }}"{% if site.joinFormUrl %} target="_blank" rel="noopener"{% endif %}>{{ site.joinButtonLabel }}</a>
-        {% if site.instagram %}<a class="btn ghost" href="{{ site.instagram }}" target="_blank" rel="noopener">Instagramを見る</a>{% endif %}
-      </div>
+    <div class="sec-head"><div><h2>活動報告</h2></div><a class="link" href="reports/">すべての報告を見る</a></div>
+    <ul class="reports">
+      {% for p in reports | batch(4) | first %}{{ reportRow(p, R) }}{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="join">
+  {{ slot(join.image, "写真⑬　横長", R) }}
+  <div class="wrap in">
+    <div>
+      <h2>{{ join.title }}</h2>
+      <p>{{ join.lead }}</p>
+    </div>
+    <div class="side">
+      <a class="btn white" href="{{ site.joinFormUrl or 'join.html' }}"{% if site.joinFormUrl %} target="_blank" rel="noopener"{% endif %}>{{ site.joinButtonLabel }}</a>
+      {% if site.instagram %}<a class="btn line" href="{{ site.instagram }}" target="_blank" rel="noopener">Instagramを見る</a>{% endif %}
     </div>
   </div>
 </section>

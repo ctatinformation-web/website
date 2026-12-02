@@ -16,8 +16,15 @@ stats:
 aboutTitle: C-TATについて
 aboutText: 日本BLS協会と千葉大学医学部附属病院 救急科・集中治療部の指導のもと、千葉大学の学生を対象にAHA BLSプロバイダーコースを開催しています。心停止からの救命率の向上に貢献することを目指しています。
 aboutImage: ""
+aboutImage2: ""
 goals:
   - 一次救命処置（BLS）を広める
   - 救急・災害分野を学ぶ機会をつくる
   - 学部・学年・大学をこえて交流する
 activitiesLead: BLSの講習の開催から、地域のイベント、勉強会、機能別消防団としての活動まで、救急・災害にかかわるさまざまな活動をしています。
+gallery:
+  - { image: "", caption: "" }
+  - { image: "", caption: "" }
+  - { image: "", caption: "" }
+  - { image: "", caption: "" }
+  - { image: "", caption: "" }

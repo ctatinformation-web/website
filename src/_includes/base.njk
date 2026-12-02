@@ -13,15 +13,15 @@
 <link rel="icon" href="{{ 'favicon.svg' | rel(R) }}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ 'assets/style.css' | rel(R) }}">
 </head>
-<body>
+<body{% if page.url != "/" %} class="sub"{% endif %}>
 <a class="skip" href="#main">本文へ</a>
 {%- macro logo(light) -%}
-<a class="logo" href="{{ 'index.html' | rel(R) }}"{% if light %} style="color:#fff"{% endif %}>
+<a class="logo" href="{{ 'index.html' | rel(R) }}">
   <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h4l2-5 4 10 3-7 2 2h5"/></svg></span>
-  <span><b>{{ site.name }}</b><small{% if light %} style="color:rgba(255,255,255,.6)"{% endif %}>{{ site.tagline }}</small></span>
+  <span><b>{{ site.name }}</b><small>{{ site.tagline }}</small></span>
 </a>
 {%- endmacro %}
 <header>
@@ -32,13 +32,13 @@
       <a href="{{ n[0] | rel(R) }}"{% if ('/' + n[0]) == R %} aria-current="page"{% endif %}>{{ n[1] }}</a>
       {%- endfor %}
     </nav>
-    <a class="btn red" href="{{ 'join.html' | rel(R) }}">入会したい方へ</a>
+    <a class="btn red" href="{{ 'join.html' | rel(R) }}">入会・見学</a>
     <button class="menu" aria-label="メニュー" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
   <nav class="drawer" aria-label="スマホ用メニュー">
     <a href="{{ 'index.html' | rel(R) }}">ホーム</a>
     {%- for n in nav %}<a href="{{ n[0] | rel(R) }}">{{ n[1] }}</a>{% endfor %}
-    <a class="btn red" href="{{ 'join.html' | rel(R) }}">入会したい方へ</a>
+    <a class="btn red" href="{{ 'join.html' | rel(R) }}">入会・見学</a>
   </nav>
 </header>
 <main id="main">

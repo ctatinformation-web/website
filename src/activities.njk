@@ -3,16 +3,16 @@ layout: base.njk
 permalink: activities.html
 title: 活動
 ---
-{% from "macros.njk" import photo, pageHead %}
+{% from "macros.njk" import slot, pageHead %}
 {% set R = page.url %}
-{{ pageHead("ACTIVITIES", "主な活動", home.activitiesLead) }}
-<section class="blk">
+{{ pageHead("ACTIVITIES", "主な活動", home.activitiesLead, R) }}
+<section class="sec">
   <div class="wrap">
     {% for a in activities %}
-    <div class="act-sec" id="{{ a.id }}" style="--c:{{ a.color }}">
-      {{ photo(a.image, a.name, "写真", R) }}
+    <div class="act-row" id="{{ a.id }}" style="--c:{{ a.color }}">
+      {{ slot(a.image, "写真" + ["④","⑤","⑥","⑦","⑧","⑨"][loop.index0], R, "", a.name) }}
       <div>
-        <div class="tag en">{{ a.en }}</div>
+        <div class="en">{{ a.en }}</div>
         <h2>{{ a.name }}</h2>
         <div class="prose">{{ a.body | safe }}</div>
       </div>

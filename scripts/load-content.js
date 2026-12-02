@@ -33,6 +33,9 @@ export function loadContent() {
   need("home.yml", home.hero, "titleBefore", "大きな見出し（前半）");
   home.hero.image = img(home.hero.image);
   home.aboutImage = img(home.aboutImage);
+  home.aboutImage2 = img(home.aboutImage2);
+  home.gallery = (home.gallery || []).slice(0, 5).map((g) => ({ caption: g?.caption || "", image: img(g?.image) }));
+  while (home.gallery.length < 5) home.gallery.push({ caption: "", image: "" });
   home.stats = home.stats || [];
   home.goals = (home.goals || []).filter(Boolean);
 
@@ -49,6 +52,7 @@ export function loadContent() {
   const join = readYaml("join.yml");
   join.steps = join.steps || [];
   join.faq = join.faq || [];
+  join.image = img(join.image);
 
   // 活動報告
   const dir = C("reports");

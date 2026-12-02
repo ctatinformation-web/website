@@ -55,7 +55,7 @@ content:
           - { name: titleEm, label: 大きな見出し（赤い文字の部分）, type: string }
           - { name: titleAfter, label: 大きな見出し（赤い文字のあと）, type: string }
           - { name: lead, label: 説明文, type: text }
-          - { name: image, label: 背景の写真, type: image }
+          - { name: image, label: 背景の写真（写真①・横長）, type: image }
       - name: stats
         label: 数字で見るC-TAT
         type: object
@@ -66,9 +66,17 @@ content:
           - { name: label, label: 説明, type: string }
       - { name: aboutTitle, label: 「C-TATについて」の見出し, type: string }
       - { name: aboutText, label: 「C-TATについて」の文章, type: text }
-      - { name: aboutImage, label: 「C-TATについて」の写真, type: image }
+      - { name: aboutImage, label: 「C-TATについて」の写真（大きい方・写真②）, type: image }
+      - { name: aboutImage2, label: 「C-TATについて」の写真（小さい方・写真③）, type: image }
       - { name: goals, label: 目標（番号つきで並びます）, type: string, list: true }
       - { name: activitiesLead, label: 「活動」の説明文, type: text }
+      - name: gallery
+        label: 活動の写真（5枚・写真⑧〜⑫。1枚目がいちばん大きく出ます）
+        type: object
+        list: { min: 0, max: 5 }
+        fields:
+          - { name: image, label: 写真, type: image }
+          - { name: caption, label: 写真の説明（読み上げ用・画面には出ません）, type: string }
 
   - name: activities
     label: 活動（4つの区分）
@@ -114,6 +122,7 @@ content:
           - { name: q, label: 質問, type: string }
           - { name: a, label: 答え, type: text }
       - { name: contactText, label: お問い合わせの説明文, type: text }
+      - { name: image, label: トップの「入会」の背景写真（写真⑬・横長）, type: image }
 
   - name: site
     label: サイト全体の設定
