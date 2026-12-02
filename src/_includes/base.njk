@@ -1,0 +1,68 @@
+{%- set R = page.url -%}
+{%- set nav = [["about.html","C-TATについて"],["activities.html","活動"],["reports/","活動報告"],["join.html","入会案内"],["join.html#contact","お問い合わせ"]] -%}
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if title %}{{ title }}｜{% endif %}{{ site.name }}｜{{ site.tagline }}</title>
+<meta name="description" content="{{ description or site.description }}">
+<meta property="og:title" content="{% if title %}{{ title }}｜{% endif %}{{ site.name }}">
+<meta property="og:description" content="{{ description or site.description }}">
+<meta property="og:type" content="website">
+<link rel="icon" href="{{ 'favicon.svg' | rel(R) }}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ 'assets/style.css' | rel(R) }}">
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+{%- macro logo(light) -%}
+<a class="logo" href="{{ 'index.html' | rel(R) }}"{% if light %} style="color:#fff"{% endif %}>
+  <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h4l2-5 4 10 3-7 2 2h5"/></svg></span>
+  <span><b>{{ site.name }}</b><small{% if light %} style="color:rgba(255,255,255,.6)"{% endif %}>{{ site.tagline }}</small></span>
+</a>
+{%- endmacro %}
+<header>
+  <div class="wrap hd">
+    {{ logo(false) }}
+    <nav class="gnav" aria-label="メインメニュー">
+      {%- for n in nav %}
+      <a href="{{ n[0] | rel(R) }}"{% if ('/' + n[0]) == R %} aria-current="page"{% endif %}>{{ n[1] }}</a>
+      {%- endfor %}
+    </nav>
+    <a class="btn red" href="{{ 'join.html' | rel(R) }}">入会したい方へ</a>
+    <button class="menu" aria-label="メニュー" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="drawer" aria-label="スマホ用メニュー">
+    <a href="{{ 'index.html' | rel(R) }}">ホーム</a>
+    {%- for n in nav %}<a href="{{ n[0] | rel(R) }}">{{ n[1] }}</a>{% endfor %}
+    <a class="btn red" href="{{ 'join.html' | rel(R) }}">入会したい方へ</a>
+  </nav>
+</header>
+<main id="main">
+{{ content | safe }}
+</main>
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        {{ logo(true) }}
+        <p style="margin:16px 0 0">お問い合わせ：<a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      </div>
+      <div><h4>サイト内</h4><ul>
+        <li><a href="{{ 'index.html' | rel(R) }}">ホーム</a></li>
+        {%- for n in nav %}<li><a href="{{ n[0] | rel(R) }}">{{ n[1] }}</a></li>{% endfor %}
+      </ul></div>
+      <div><h4>SNS</h4><ul>
+        {%- if site.instagram %}<li><a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram</a></li>{% endif %}
+        {%- if site.facebook %}<li><a href="{{ site.facebook }}" target="_blank" rel="noopener">Facebook</a></li>{% endif %}
+      </ul></div>
+    </div>
+    <div class="copy">© {{ site.name }}（{{ site.nameEn }}）</div>
+  </div>
+</footer>
+<script src="{{ 'assets/site.js' | rel(R) }}"></script>
+</body>
+</html>

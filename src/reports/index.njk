@@ -1,0 +1,23 @@
+---
+layout: base.njk
+permalink: reports/index.html
+title: 活動報告
+---
+{% from "macros.njk" import postCard, pageHead %}
+{% set R = page.url %}
+{{ pageHead("REPORTS", "活動報告") }}
+<section class="blk">
+  <div class="wrap">
+    {% set cats = [] %}
+    {% for p in reports %}{% if p.category and not (p.category in cats) %}{% set cats = (cats.push(p.category), cats) %}{% endif %}{% endfor %}
+    {% if cats.length > 1 %}
+    <div class="filters" role="group" aria-label="種類で絞り込む">
+      <button type="button" data-cat="" aria-pressed="true">すべて</button>
+      {% for c in cats %}<button type="button" data-cat="{{ c }}" aria-pressed="false">{{ c }}</button>{% endfor %}
+    </div>
+    {% endif %}
+    <div class="news">
+      {% for p in reports %}{{ postCard(p, R) }}{% else %}<p class="empty">まだ記事がありません。</p>{% endfor %}
+    </div>
+  </div>
+</section>

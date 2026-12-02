@@ -1,0 +1,26 @@
+# トップページ（管理画面「トップページ」）
+hero:
+  kicker: Chiba Training Association for emergency Treatment
+  titleBefore: 目の前の命を、
+  titleEm: 救える人
+  titleAfter: になる。
+  lead: C-TATは、千葉大学医学部の救急サークルです。BLS（一次救命処置）の講習の開催から、救急・災害医療の勉強会、千葉市の機能別消防団「CUMST」としての活動まで、学生のうちから救急・災害の現場に向き合っています。
+  image: ""
+stats:
+  - number: 約100
+    unit: 名
+    label: BLSプロバイダーコースの年間受講者
+  - number: "4"
+    unit: 区分
+    label: 外部イベント・BLS・勉強会・CUMST
+  - number: "2025"
+    unit: ""
+    label: 機能別消防団「CUMST」発足
+aboutTitle: C-TATについて
+aboutText: 日本BLS協会と千葉大学医学部附属病院 救急科・集中治療部の指導のもと、千葉大学の学生を対象にAHA BLSプロバイダーコースを開催しています。心停止からの救命率の向上に貢献することを目指しています。
+aboutImage: ""
+goals:
+  - 一次救命処置（BLS）を広める
+  - 救急・災害分野を学ぶ機会をつくる
+  - 学部・学年・大学をこえて交流する
+activitiesLead: 入会1年目は、同期と一緒にBLSプロバイダーの取得をめざします。2年目からは、4つの活動のどれかに所属して活動します。

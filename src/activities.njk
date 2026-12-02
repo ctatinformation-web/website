@@ -1,0 +1,22 @@
+---
+layout: base.njk
+permalink: activities.html
+title: 活動
+---
+{% from "macros.njk" import photo, pageHead %}
+{% set R = page.url %}
+{{ pageHead("ACTIVITIES", activities.length + "つの活動", home.activitiesLead) }}
+<section class="blk">
+  <div class="wrap">
+    {% for a in activities %}
+    <div class="act-sec" id="{{ a.id }}" style="--c:{{ a.color }}">
+      {{ photo(a.image, a.name, "写真", R) }}
+      <div>
+        <div class="tag en">{{ a.en }}</div>
+        <h2>{{ a.name }}</h2>
+        <div class="prose">{{ a.body | safe }}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>

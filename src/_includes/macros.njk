@@ -1,0 +1,13 @@
+{% macro photo(src, alt, label, R) -%}
+{%- if src -%}<div class="photo has"><img src="{{ src | rel(R) }}" alt="{{ alt }}" loading="lazy"></div>
+{%- else -%}<div class="photo">{{ label or "写真" }}</div>{%- endif -%}
+{%- endmacro %}
+{% macro postCard(p, R) -%}
+<a class="post" href="{{ ('reports/' + p.slug + '.html') | rel(R) }}" data-cat="{{ p.category }}">{{ photo(p.image, p.title, "写真", R) }}<div class="bd"><time class="en" datetime="{{ p.iso }}">{{ p.ymd }}</time>{% if p.category %}<span class="cat">{{ p.category }}</span>{% endif %}<h3>{{ p.title }}</h3></div></a>
+{%- endmacro %}
+{% macro ecg(cls) -%}
+<svg class="ecg {{ cls }}" viewBox="0 0 1400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 H520 l18 -6 14 6 h30 l12 -30 16 54 12 -38 10 14 h40 l20 -8 18 8 H1400"/></svg>
+{%- endmacro %}
+{% macro pageHead(en, title, lead) -%}
+<section class="ph-head">{{ ecg() }}<div class="wrap" style="position:relative"><div class="en">{{ en }}</div><h1>{{ title }}</h1>{% if lead %}<p>{{ lead }}</p>{% endif %}</div></section>
+{%- endmacro %}

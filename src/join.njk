@@ -1,0 +1,33 @@
+---
+layout: base.njk
+permalink: join.html
+title: 入会案内・お問い合わせ
+---
+{% from "macros.njk" import pageHead %}
+{{ pageHead("JOIN US", "入会案内", join.lead) }}
+<section class="blk">
+  <div class="wrap">
+    <div class="sh"><h2>{{ join.title }}</h2></div>
+    <div class="steps2">
+      {% for s in join.steps %}<div class="step2"><b>{{ s.title }}</b><p>{{ s.text }}</p></div>{% endfor %}
+    </div>
+    {% if site.joinFormUrl %}<p style="margin-top:32px"><a class="btn red" href="{{ site.joinFormUrl }}" target="_blank" rel="noopener">{{ site.joinButtonLabel }}</a></p>{% endif %}
+  </div>
+</section>
+{% if join.faq.length %}
+<section class="blk soft">
+  <div class="wrap faq">
+    <div class="sh"><div class="en">FAQ</div><h2>よくある質問</h2></div>
+    {% for f in join.faq %}<details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}
+  </div>
+</section>
+{% endif %}
+<section class="blk" id="contact" style="scroll-margin-top:70px">
+  <div class="wrap">
+    <div class="sh"><div class="en">CONTACT</div><h2>お問い合わせ</h2></div>
+    <div class="contact-box">
+      <div><p>{{ join.contactText }}</p><a class="mail" href="mailto:{{ site.email }}">{{ site.email }}</a></div>
+      {% if site.instagram %}<a class="btn ghost" style="color:var(--ink)" href="{{ site.instagram }}" target="_blank" rel="noopener">InstagramのDMでも受け付けています</a>{% endif %}
+    </div>
+  </div>
+</section>

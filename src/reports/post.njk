@@ -1,0 +1,24 @@
+---
+layout: base.njk
+pagination:
+  data: reports
+  size: 1
+  alias: p
+permalink: "reports/{{ p.slug }}.html"
+eleventyComputed:
+  title: "{{ p.title }}"
+---
+{% from "macros.njk" import photo, ecg %}
+{% set R = page.url %}
+<section class="ph-head article-head">{{ ecg() }}<div class="wrap" style="position:relative">
+  <div class="crumb"><a href="./">活動報告</a> ›</div>
+  <time datetime="{{ p.iso }}">{{ p.ymd }}</time>{% if p.category %}<span class="cat">{{ p.category }}</span>{% endif %}
+  <h1>{{ p.title }}</h1>
+</div></section>
+<section class="blk">
+  <div class="wrap article">
+    {% if p.image %}{{ photo(p.image, p.title, "", R) }}{% endif %}
+    <div class="prose">{{ p.body | md | safe }}</div>
+    <a class="back" href="./">← 活動報告の一覧へ</a>
+  </div>
+</section>
